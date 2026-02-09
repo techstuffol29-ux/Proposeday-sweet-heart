@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Special Question</title>
+    
+    <!-- Importing Premium Fonts for Cinematic Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & CORE VARIABLES --- */
+        :root {
+            --primary-color: #ff6b81;
+            --secondary-color: #ff9a9e;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-main: #4a4a4a;
+            --text-highlight: #d6336c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            /* Cinematic Romantic Gradient */
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- FLOATING HEARTS BACKGROUND --- */
+        .hearts-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 24px;
+            animation: floatUp linear infinite;
+        }
+
+        /* --- GLASS CONTAINER (The Card) --- */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 420px;
+            min-height: 550px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-highlight);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+
+        p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff6b81, #ff8fa3);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn:active { transform: scale(0.95); }
+        .btn:hover { box-shadow: 0 8px 20px rgba(255, 107, 129, 0.6); }
+
+        /* --- STEPS / SLIDES --- */
+        .step {
+            display: none;
+            width: 100%;
+            animation: fadeInScale 0.8s ease forwards;
+        }
+        .step.active { display: block; }
+
+        /* --- STEP SPECIFICS --- */
+        
+        /* Step 1: Glowing Heart */
+        .glowing-heart {
+            font-size: 6rem;
+            color: #ff3366;
+            filter: drop-shadow(0 0 20px rgba(255, 51, 102, 0.6));
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* Step 3: Photo Frame */
+        .photo-wrapper {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            transform: rotate(-2deg);
+            margin-bottom: 25px;
+            animation: zoomSlow 10s infinite alternate;
+        }
+        .photo-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            display: block;
+        }
+        @keyframes zoomSlow {
+            from { transform: rotate(-2deg) scale(1); }
+            to { transform: rotate(-2deg) scale(1.02); }
+        }
+
+        /* Step 5: Ring & Proposal */
+        .ring-box {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        /* SVG Ring Styling */
+        .ring-svg { width: 100%; height: 100%; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); animation: spinRing 4s infinite linear; }
+        @keyframes spinRing { 
+            0% { transform: rotateY(0deg); } 
+            100% { transform: rotateY(360deg); } 
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            position: relative;
+            min-height: 60px; /* Space for moving button */
+        }
+        
+        #btn-yes { background: linear-gradient(45deg, #1dd1a1, #10ac84); }
+        #btn-no { background: #a4b0be; position: relative; transition: 0.2s ease; z-index: 20;}
+
+        /* --- CREDITS --- */
+        .credits {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+            pointer-events: none;
+            z-index: 100;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* --- CONFETTI CANVAS --- */
+        #confetti {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO: Pre-loaded, Auto-plays on first interaction -->
+    <audio id="loveSong" loop>
+        <source src="https://files.catbox.moe/23h9vj.m4a" type="audio/mpeg">
+    </audio>
+
+    <!-- BACKGROUND HEARTS -->
+    <div class="hearts-container" id="heartsBg"></div>
+
+    <!-- MAIN UI CARD -->
+    <div class="glass-card">
+        
+        <!-- HOME PAGE -->
+        <div class="step active" id="step-home">
+            <h1> Hey Sweet Heart 💖 </h1>
+            <p>I have created a small world just for you.<br>Put on your headphones.</p>
+            <button class="btn" onclick="startJourney()">Start Experience ❤️</button>
+        </div>
+
+        <!-- STEP 1: HEART REVEAL -->
+        <div class="step" id="step-1">
+            <div class="glowing-heart">💖</div>
+            <h2>Just Breathe...</h2>
+            <p>Do you feel that beat?<br>That’s what happens to my heart whenever I think of you.</p>
+            <button class="btn" onclick="nextStep(2)">Feel More</button>
+        </div>
+
+        <!-- STEP 2: SECRET MESSAGE -->
+        <div class="step" id="step-2">
+            <h2>A Secret </h2>
+            <p> Before I met you, life was just... ordinary. But you walked in, and suddenly everything became magical 💌</p>
+            <button class="btn" onclick="nextStep(3)">See Magic</button>
+        </div>
+
+        <!-- STEP 3: PHOTO REVEAL -->
+        <div class="step" id="step-3">
+            <div class="photo-wrapper">
+                <!-- PARTH'S FIXED PHOTO -->
+                <img src="https://i.postimg.cc/vBZQ2Nq3/Picsart-26-02-08-08-37-10-833.jpg" alt="Us">
+            </div>
+            <h2>My Favorite View</h2>
+            <p> In this big world, my favorite thing is seeing you.
+Your smile makes everything feel calm and beautiful.
+Whenever I look at you, my heart feels happy and safe. </p>
+            <button class="btn" onclick="nextStep(4)">Continue</button>
+        </div>
+
+        <!-- STEP 4: PROMISE -->
+        <div class="step" id="step-4">
+            <h2>My Promise</h2>
+            <p> I don't promise that it will be easy.
+But I promise that I will always hold your hand, through the storms and the sunshine </p>
+            <button class="btn" onclick="nextStep(5)">One Last Thing...</button>
+        </div>
+
+        <!-- STEP 5: PROPOSAL -->
+        <div class="step" id="step-5">
+            <div class="ring-box">
+                <!-- SVG Animated Ring -->
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="35" stroke="#FFD700" stroke-width="5" fill="none" />
+                    <path d="M50 15 L55 25 L60 25 L55 30 L57 38 L50 33 L43 38 L45 30 L40 25 L45 25 Z" fill="#b9f2ff" stroke="#fff" stroke-width="1" />
+                </svg>
+            </div>
+            <h1>Will You Marry Me?</h1>
+            <p>Be mine, forever?</p>
+            
+            <div class="action-buttons">
+                <button class="btn" id="btn-yes" onclick="sheSaidYes()">YES! 💍</button>
+                <button class="btn" id="btn-no" onmouseover="dodgeButton()" onclick="dodgeButton()" ontouchstart="dodgeButton()">No</button>
+            </div>
+        </div>
+
+        <!-- SUCCESS SCREEN -->
+        <div class="step" id="success">
+            <div class="glowing-heart">💍</div>
+            <h1>She Said YES!</h1>
+            <p>You just made me the happiest person alive.<br>I love you infinitely.</p>
+        </div>
+
+    </div>
+
+    <!-- MANDATORY CREDIT -->
+    <div class="credits">Made by – Parth codes</div>
+
+    <!-- CANVAS FOR CONFETTI -->
+    <canvas id="confetti"></canvas>
+
+    <script>
+        // --- 1. AUDIO HANDLING ---
+        const audio = document.getElementById('loveSong');
+        
+        function startJourney() {
+            // Browser autoplay policy requires user interaction first
+            audio.volume = 0.7;
+            audio.play().then(() => {
+                console.log("Audio Playing");
+            }).catch(e => {
+                console.log("Audio failed to auto-play (likely browser restriction):", e);
+            });
+            nextStep(1);
+        }
+
+        // --- 2. BACKGROUND HEARTS ---
+        function createHearts() {
+            const container = document.getElementById('heartsBg');
+            const symbols = ['❤', '💖', '💕', '🌸'];
+            
+            // Create a heart every 400ms
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Random positioning
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                heart.style.animationDuration = Math.random() * 5 + 5 + 's'; // 5-10s duration
+                
+                container.appendChild(heart);
+
+                // Cleanup after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 400);
+        }
+        createHearts();
+
+        // --- 3. NAVIGATION ---
+        function nextStep(stepNumber) {
+            // Remove active class from all steps
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            
+            // Add active class to target step
+            const target = document.getElementById('step-' + stepNumber);
+            if(target) target.classList.add('active');
+        }
+
+        // --- 4. THE DODGING 'NO' BUTTON ---
+        function dodgeButton() {
+            const btn = document.getElementById('btn-no');
+            const container = document.querySelector('.glass-card');
+            
+            // Get dimensions
+            const cardRect = container.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            
+            // Calculate random position within the card
+            // We use position: fixed or absolute logic relative to the button's initial flex position
+            // Easier approach: Absolute positioning within the button container isn't enough, we move it visually using transform
+            
+            const maxX = 150; // Range of movement X
+            const maxY = 150; // Range of movement Y
+            
+            const randX = Math.floor(Math.random() * maxX) * (Math.random() < 0.5 ? 1 : -1);
+            const randY = Math.floor(Math.random() * maxY) * (Math.random() < 0.5 ? 1 : -1);
+
+            btn.style.transform = `translate(${randX}px, ${randY}px)`;
+            
+            // Change text for fun
+            const texts = ["Really?", "Try Again", "No way", "Missed!"];
+            btn.innerText = texts[Math.floor(Math.random() * texts.length)];
+        }
+
+        // --- 5. SUCCESS & CONFETTI ---
+        function sheSaidYes() {
+            // Show success screen
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('success').classList.add('active');
+            
+            // Trigger Confetti
+            startConfetti();
+        }
+
+        // Simple Canvas Confetti
+        function startConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ff6b81', '#ff9a9e', '#ffd1ff', '#ffffff', '#FFD700'];
+
+            for(let i=0; i<300; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 8 + 2,
+                    speed: Math.random() * 5 + 2,
+                    angle: Math.random() * 6.2
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0,0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                    ctx.fill();
+                    p.y += p.speed;
+                    p.x += Math.sin(p.angle);
+                    p.angle += 0.05;
+                    
+                    if(p.y > canvas.height) {
+                        p.y = -20;
+                        p.x = Math.random() * canvas.width;
+                    }
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+        
+        // Resize listener for canvas
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
